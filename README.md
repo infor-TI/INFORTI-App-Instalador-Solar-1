@@ -1,0 +1,1 @@
+# INFORTI-App-Instalador-Solar-1
