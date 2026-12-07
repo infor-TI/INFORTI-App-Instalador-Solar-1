@@ -1,0 +1,15 @@
+INSTALADOR SOLAR INTELIGENTE PRO — VERSÃO 2.1
+
+Conteúdo desta atualização:
+- Catálogo editável de equipamentos, materiais, serviços e periféricos.
+- Itens-padrão de aterramento, proteções DC/AC, DPS, MC4, QDCs, fixação, eletrodutos, acessórios e seccionadoras AC/DC.
+- Campos de marca, modelo, unidade, preço, bitola, cor, tensão, corrente e observações.
+- Histórico de alterações dos preços no catálogo.
+- Inclusão dos itens do catálogo no orçamento com cópia do preço unitário usado.
+- Cálculo de mão de obra do instalador e ajudante por diária, custos adicionais, deslocamento, margem e desconto.
+- Histórico de orçamentos e impressão/salvamento em PDF pelo navegador.
+- Backup JSON agora inclui catálogo e histórico de orçamentos.
+
+Os preços dos itens-padrão iniciam em R$ 0,00 e precisam ser preenchidos pelo usuário. Nenhum preço de mercado foi presumido.
+
+Ainda não incluído nesta versão: scanner sonoro real de bússola/inclinômetro e análise PVGIS MRcalc de inclinação ótima. A análise PVGIS existente continua dependente de Worker Cloudflare compatível e configurado. Não substitui projeto executivo nem validação por profissional habilitado.

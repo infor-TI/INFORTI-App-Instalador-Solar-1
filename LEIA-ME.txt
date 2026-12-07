@@ -1,0 +1,58 @@
+INSTALADOR SOLAR INTELIGENTE PRO v2.0
+
+CONTEÚDO
+- index.html: aplicativo completo (interface, cadastro, pré-dimensionamento, lista de materiais, orçamento e relatório).
+- manifest.webmanifest e sw.js: instalação PWA e cache básico offline.
+- worker.js: proxy restrito de consulta PVGIS para publicar separadamente no Cloudflare Workers.
+- icons/: ícones PWA.
+
+PUBLICAR A INTERFACE NO GITHUB PAGES
+1. Extraia este ZIP no computador.
+2. No repositório GitHub, abra Code > Add file > Upload files.
+3. Envie o CONTEÚDO da pasta extraída (não o ZIP) para a raiz do repositório, substituindo os arquivos anteriores.
+4. Commit changes. Em Settings > Pages, mantenha Branch main e pasta /(root).
+5. Aguarde o endereço publicado. Para atualizar uma instalação já existente, feche e reabra o app após a publicação; se necessário limpe os dados do site/cache.
+
+PVGIS / CLOUDFLARE WORKER
+1. O arquivo worker.js deve ser publicado como um Cloudflare Worker separado.
+2. Copie a URL workers.dev gerada pela Cloudflare.
+3. No aplicativo, abra Configurações e informe essa URL em Endereço do Worker.
+4. A regra de CORS do Worker aceita origens HTTPS do padrão https://usuario.github.io. Se usar domínio próprio, ajuste ORIGIN_RE no worker.js antes de publicar.
+5. O Worker consulta somente o endpoint oficial PVGIS v5.3 PVcalc e valida os parâmetros recebidos.
+
+RECURSOS DISPONÍVEIS
+- Cadastro local de clientes e visita técnica, consulta CEP via ViaCEP e captura GPS do navegador.
+- Pré-dimensionamento energético on-grid, híbrido e off-grid (estimativa simplificada).
+- Verificação preliminar de tensão Voc/Vmp de string com parâmetros informados pelo usuário.
+- Cadastro de materiais e preços, estimativa geométrica de metragem de cabos CC.
+- Orçamento com mão de obra, despesas, margem e desconto.
+- Relatório imprimível / salvar como PDF pelo navegador.
+- Backup e restauração JSON.
+- PWA com cache da interface para uso offline limitado.
+
+LIMITAÇÕES IMPORTANTES
+- Esta versão é uma ferramenta de apoio e pré-projeto. Não é software de engenharia certificado nem substitui projeto executivo, inspeção, ART/TRT, aprovação da concessionária ou validação de profissional habilitado.
+- Cálculos de cabos, disjuntores, DPS, aterramento, curto-circuito, coordenação de proteções, estruturas, cargas de vento, sombreamento 3D e compatibilidade completa de equipamentos NÃO estão implementados como dimensionamento normativo automático nesta versão. Não use estimativas simplificadas para executar uma instalação.
+- A geração PVGIS depende de internet e de Worker publicado corretamente.
+- Dados são armazenados no navegador do aparelho. Exporte backups regularmente. Não há sincronização entre dispositivos.
+- A licença comercial de 90 dias / ativação vinculada a dispositivo ainda NÃO está implementada. Não distribua como software protegido por licença.
+- GitHub Pages é hospedagem pública se o repositório for público. Não envie dados pessoais de clientes, senhas, tokens ou informações confidenciais ao repositório.
+
+Referências técnicas: consulte sempre as versões vigentes das normas ABNT aplicáveis, requisitos da concessionária e fichas técnicas/manuais dos fabricantes. A disponibilidade e versão dos serviços externos podem mudar.
+
+Sistema desenvolvido por Mateus dos Santos Dutra.
+
+
+ATUALIZAÇÃO v2.1 — CATÁLOGO E ORÇAMENTOS
+
+Esta versão acrescenta catálogo editável de materiais, equipamentos e periféricos, com categoria, marca, modelo, unidade, preço, bitola, cor, tensão, corrente e observações. A lista inicial inclui barra e acessórios de aterramento; disjuntores DC de bateria e painéis; conectores MC4; caixas QDC DC e AC; disjuntor AC; DPS AC e DC; mini trilhos; parafusos de fixação; eletroduto 3/4 em barra de 1 m; joelho 3/4; caixa de passagem; chave seccionadora AC e DC; painéis, inversores, baterias, cabos e mão de obra.
+
+Os itens começam com preço R$ 0,00 para que o instalador informe seu preço real. Não são preços de mercado. A alteração do preço no catálogo não altera o preço já copiado para a lista de um orçamento. O histórico de alterações do preço do cadastro é mantido.
+
+No orçamento, informe diárias e valores do instalador e ajudante, demais custos, deslocamento, margem e desconto. É possível salvar snapshots no histórico local. Use Imprimir / salvar PDF para gerar uma cópia em PDF pelo navegador.
+
+Os dados são armazenados localmente neste navegador/aparelho. Faça backup JSON regularmente. Não há sincronização automática entre aparelhos. Ao publicar a atualização, substitua os arquivos do site pelos arquivos desta pasta; não apague os dados do navegador sem antes exportar backup.
+
+IMPORTANTE: esta atualização não implementa ainda o scanner sonoro de bússola/inclinômetro nem a consulta MRcalc de inclinação ótima do PVGIS. A consulta PVGIS existente continua dependendo de um Worker Cloudflare compatível e configurado. Não use resultados simplificados como projeto executivo. Dimensionamento de proteções, cabos e aterramento deve ser validado com dados de placa, condições reais, normas vigentes e profissional habilitado.
+
+Identificação da versão: Instalador Solar Inteligente Pro v2.1.
